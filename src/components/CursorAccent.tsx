@@ -12,14 +12,19 @@ export function CursorAccent() {
     if (coarse || reduced) return;
     setEnabled(true);
 
-    let tx = -100, ty = -100, x = -100, y = -100;
+    let tx = -100,
+      ty = -100,
+      x = -100,
+      y = -100;
     let raf = 0;
 
     const onMove = (e: MouseEvent) => {
       tx = e.clientX;
       ty = e.clientY;
       const t = e.target as HTMLElement | null;
-      const interactive = !!t?.closest("a, button, [role='button'], input, textarea, select, label");
+      const interactive = !!t?.closest(
+        "a, button, [role='button'], input, textarea, select, label",
+      );
       setHovering(interactive);
     };
     const tick = () => {
@@ -49,7 +54,8 @@ export function CursorAccent() {
         background: hovering ? "transparent" : "var(--destructive)",
         border: hovering ? "1.5px solid var(--destructive)" : "none",
         opacity: hovering ? 0.55 : 0.85,
-        transition: "width 0.18s ease, height 0.18s ease, background 0.18s ease, opacity 0.18s ease",
+        transition:
+          "width 0.18s ease, height 0.18s ease, background 0.18s ease, opacity 0.18s ease",
         mixBlendMode: "screen",
       }}
     />

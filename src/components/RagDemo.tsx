@@ -72,7 +72,7 @@ export function RagDemo() {
   return (
     <div className="rounded-lg border border-border bg-card/40 p-5 md:p-6">
       {/* Pipeline */}
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11px] uppercase tracking-wider md:text-xs">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[0.6875rem] uppercase tracking-wider md:text-xs">
         {stages.map((s, i) => (
           <span key={s.key} className="flex items-center gap-2">
             <span
@@ -117,7 +117,7 @@ export function RagDemo() {
       {/* Output panels */}
       <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="rounded border border-border bg-background/40 p-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <p className="font-mono text-[0.625rem] uppercase tracking-wider text-muted-foreground">
             retrieved chunks
           </p>
           <div className="mt-2 space-y-2">
@@ -125,7 +125,7 @@ export function RagDemo() {
               PRESETS[active].chunks.map((c, i) => (
                 <p
                   key={i}
-                  className="rounded border border-accent/30 bg-accent/5 p-2 font-mono text-[11px] leading-relaxed text-foreground/85"
+                  className="rounded border border-accent/30 bg-accent/5 p-2 font-mono text-[0.6875rem] leading-relaxed text-foreground/85"
                   style={{ animation: "fadeUp 0.4s ease-out both", animationDelay: `${i * 80}ms` }}
                 >
                   {c}
@@ -137,11 +137,15 @@ export function RagDemo() {
           </div>
         </div>
         <div className="rounded border border-border bg-background/40 p-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <p className="font-mono text-[0.625rem] uppercase tracking-wider text-muted-foreground">
             answer
           </p>
-          <p className="mt-2 min-h-[4rem] font-mono text-[11px] leading-relaxed text-foreground">
-            {reached("answer") ? typed : <span className="text-muted-foreground/60">— waiting —</span>}
+          <p className="mt-2 min-h-[4rem] font-mono text-[0.6875rem] leading-relaxed text-foreground">
+            {reached("answer") ? (
+              typed
+            ) : (
+              <span className="text-muted-foreground/60">— waiting —</span>
+            )}
             {stage === "answer" && <span className="caret" aria-hidden="true" />}
           </p>
         </div>

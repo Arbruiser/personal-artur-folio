@@ -1,4 +1,10 @@
-import { useRef, type MouseEvent, type ReactNode, type ElementType, type ComponentPropsWithoutRef } from "react";
+import {
+  useRef,
+  type MouseEvent,
+  type ReactNode,
+  type ElementType,
+  type ComponentPropsWithoutRef,
+} from "react";
 
 type MagneticProps<T extends ElementType> = {
   as?: T;
@@ -35,7 +41,10 @@ export function MagneticLink<T extends ElementType = "a">({
       ref={ref as never}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      style={{ transition: "transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)", display: "inline-flex" }}
+      style={{
+        transition: "transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)",
+        display: "inline-flex",
+      }}
       {...rest}
     >
       {children}
